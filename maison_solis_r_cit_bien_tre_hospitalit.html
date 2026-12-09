@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Solis — Architecture &amp; Mouvement Hôtelier</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#FBF8F3',
+            stone: '#F3ECE1',
+            ink: '#18221D',
+            muted: '#5A655E',
+            sage: '#1E4D3B',
+            sand: '#D9A74A',
+            terracotta: '#C85A32',
+            pool: '#366E7A',
+            hairline: '#E2D8C8'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FBF8F3;
+      color: #18221D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animation fluide de dessin à la main */
+    .sketch-path {
+      stroke-dasharray: var(--len, 1000);
+      stroke-dashoffset: var(--len, 1000);
+      animation: drawLine var(--dur, 4s) cubic-bezier(0.19, 1, 0.22, 1) forwards;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes drawLine {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .sketch-wash {
+      opacity: 0;
+      animation: fadeWash 2.4s ease-out forwards;
+      animation-delay: var(--delay, 1.6s);
+    }
+
+    @keyframes fadeWash {
+      to {
+        opacity: var(--target-opacity, 1);
+      }
+    }
+
+    /* Grain subtil papier coton */
+    .cotton-paper {
+      background-color: #F6F0E6;
+      background-image: radial-gradient(rgba(30, 77, 59, 0.04) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+  </style>
+</head>
+<body class="bg-linen text-ink selection:bg-terracotta/20 selection:text-ink">
+
+  <!-- Navigation minimaliste façon galerie / magazine -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-linen/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-6 sm:px-12 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-baseline gap-2.5 group">
+        <span class="font-serif text-2xl sm:text-[28px] tracking-tight text-ink">Maison <span class="italic text-terracotta">Solis</span></span>
+        <span class="hidden sm:inline-block text-[10px] font-sans uppercase tracking-[0.25em] text-muted">Paris</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-10 font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-muted">
+        <a href="#approche" class="hover:text-ink transition-colors" data-i18n="navApproach">L'Approche</a>
+        <a href="#esprit" class="hover:text-ink transition-colors" data-i18n="navSpirit">L'Esprit</a>
+        <a href="#contact" class="hover:text-ink transition-colors" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <!-- Bascule FR / EN discrète -->
+      <div class="flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
+        <button id="btn-fr" type="button" onclick="setLanguage('fr')" class="text-ink border-b border-terracotta pb-0.5 transition-colors">FR</button>
+        <span class="text-hairline">/</span>
+        <button id="btn-en" type="button" onclick="setLanguage('en')" class="hover:text-ink transition-colors">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO : Solaire, éditorial & respirant -->
+    <section class="pt-36 pb-20 sm:pt-48 sm:pb-28 px-6 sm:px-12">
+      <div class="max-w-4xl mx-auto text-center space-y-8 reveal visible">
+        <p class="font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-terracotta" data-i18n="heroEyebrow">
+          Architecture Intérieure &amp; Mouvement Hôtelier
+        </p>
+
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-[74px] font-normal leading-[1.04] tracking-tight text-ink" data-i18n-html="heroTitle">
+          Le mouvement au <span class="italic text-sage">cœur de l’hôtel</span>.
+        </h1>
+
+        <p class="max-w-xl mx-auto font-sans text-sm sm:text-base font-light text-muted leading-relaxed" data-i18n="heroSubtitle">
+          Nous accompagnons les hôtels de caractère pour concevoir une salle de sport sur-mesure à l’esthétique juste, ou transformer une salle inutilisée en studio de cours collectifs à moindre coût.
+        </p>
+
+        <div class="pt-4">
+          <a href="#approche" class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-sage text-linen font-sans text-[11px] font-medium uppercase tracking-[0.22em] hover:bg-terracotta transition-colors duration-300" data-i18n="heroCta">
+            Découvrir les approches
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ligne éditoriale fine -->
+    <div class="max-w-6xl mx-auto px-6 sm:px-12">
+      <div class="h-px bg-hairline"></div>
+    </div>
+
+    <!-- 2. L'APPROCHE : Deux volets autour d'une esquisse architecturale raffinée -->
+    <section id="approche" class="py-24 sm:py-32 px-6 sm:px-12">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center space-y-6 mb-20 reveal">
+          <p class="font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-muted" data-i18n="approachEyebrow">
+            Nos deux savoir-faire
+          </p>
+
+          <!-- Onglets minimalistes -->
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 p-1 rounded-full bg-stone/80 border border-hairline">
+            <button
+              id="tab-01"
+              type="button"
+              onclick="setKineticMode('gym')"
+              class="px-6 py-2.5 rounded-full font-sans text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 bg-sage text-linen"
+              data-i18n="tab01"
+            >
+              01 / Aménager la salle de sport
+            </button>
+            <button
+              id="tab-02"
+              type="button"
+              onclick="setKineticMode('studio')"
+              class="px-6 py-2.5 rounded-full font-sans text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 text-muted hover:text-ink"
+              data-i18n="tab02"
+            >
+              02 / Activer une salle inutilisée
+            </button>
+          </div>
+        </div>
+
+        <!-- Grille éditoriale en 3 colonnes -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Colonne Gauche : Volet 01 -->
+          <div
+            id="card-01"
+            onclick="setKineticMode('gym')"
+            class="lg:col-span-4 cursor-pointer p-8 sm:p-9 rounded-2xl border border-sage/40 bg-stone/60 transition-all duration-500 space-y-5 reveal"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-serif italic text-lg text-terracotta">01.</span>
+              <span id="badge-01" class="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-sage transition-opacity duration-300" data-i18n="activeLabel">
+                Actif
+              </span>
+            </div>
+            <div class="space-y-1.5">
+              <p class="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-sage" data-i18n="pillar1Kicker">
+                Création &amp; Refonte
+              </p>
+              <h2 class="font-serif text-3xl text-ink font-normal leading-snug" data-i18n="pillar1Title">
+                Aménager la salle de sport
+              </h2>
+            </div>
+            <p class="font-sans text-sm font-light text-muted leading-relaxed" data-i18n="pillar1Desc">
+              Vous avez un espace dédié mais vieillissant, ou vous créez votre salle de zéro : nous dessinons un lieu cohérent avec le standing de votre hôtel, pensé pour donner envie d’y entrer.
+            </p>
+            <ul class="pt-2 border-t border-hairline/80 space-y-2 font-sans text-xs text-ink/85">
+              <li class="flex items-start gap-2.5">
+                <span class="text-sage mt-0.5">—</span>
+                <span data-i18n="pillar1Bullet1">Agencement des volumes, lumière et ambiance sonore</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sage mt-0.5">—</span>
+                <span data-i18n="pillar1Bullet2">Sélection de machines esthétiques &amp; petit matériel</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sage mt-0.5">—</span>
+                <span data-i18n="pillar1Bullet3">Coaching privé et rituels de récupération en chambre</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Centre : Esquisse architecturale élégante (sans grosses bordures) -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center reveal">
+            <div
+              id="archScene"
+              class="group relative w-full max-w-[340px] sm:max-w-[375px] aspect-[4/5] rounded-t-full p-3 bg-stone border border-hairline shadow-[0_24px_60px_-20px_rgba(24,34,29,0.12)] transition-all duration-700 select-none"
+            >
+              <!-- Passe-partout coton -->
+              <div
+                id="archInterior"
+                class="relative w-full h-full rounded-t-full overflow-hidden cotton-paper border border-hairline/80 transition-colors duration-700"
+              >
+                <!-- ESQUISSE 01 : Alcôve architecturale, palmier vert sauge & tapis terracotta doux -->
+                <svg
+                  id="sketch-gym"
+                  viewBox="0 0 360 450"
+                  style="display: block;"
+                  class="absolute inset-0 w-full h-full"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-label="Croquis architectural d'une salle de sport sur-mesure avec palmier"
+                >
+                  <!-- Touches aquarelle délicates -->
+                  <g class="sketch-wash" style="--delay: 1.5s; --target-opacity: 1;">
+                    <path d="M98 292 L98 164 C98 106, 224 106, 224 164 L224 292 Z" fill="#D9A74A" fill-opacity="0.16" />
+                    <path d="M122 292 L122 174 C122 132, 200 132, 200 174 L200 292 Z" fill="#366E7A" fill-opacity="0.10" />
+                    <path d="M84 374 L132 320 L236 319 L196 373 Z" fill="#C85A32" fill-opacity="0.28" />
+                    <path d="M214 268 L294 267 L293 278 L215 279 Z" fill="#D9A74A" fill-opacity="0.32" />
+                    <path d="M56 266 L80 266 L76 291 L60 291 Z" fill="#C85A32" fill-opacity="0.35" />
+                    <path d="M36 218 C50 198, 86 196, 98 218 C90 234, 48 234, 36 218 Z" fill="#1E4D3B" fill-opacity="0.18" />
+                  </g>
+
+                  <!-- Traits fins à la plume -->
+                  <g stroke="#18221D" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="sketch-path" style="--len: 360; --dur: 3.2s; --delay: 0.1s;" d="M10 292 L350 291" stroke-width="0.9" stroke-opacity="0.75" />
+                    <path class="sketch-path" style="--len: 220; --dur: 3.4s; --delay: 0.25s;" d="M28 382 L124 274" stroke-width="0.45" stroke-opacity="0.25" />
+                    <path class="sketch-path" style="--len: 220; --dur: 3.4s; --delay: 0.3s;" d="M332 380 L236 274" stroke-width="0.45" stroke-opacity="0.25" />
+
+                    <!-- Double Arche -->
+                    <path class="sketch-path" style="--len: 540; --dur: 4.2s; --delay: 0.35s;" d="M96 296 L97 164 C97 101, 225 101, 225 164 L224 296" stroke-width="1.1" />
+                    <path class="sketch-path" style="--len: 520; --dur: 4.4s; --delay: 0.55s;" d="M101 292 L102 166 C102 108, 220 108, 220 166 L219 292" stroke-width="0.5" stroke-opacity="0.45" />
+                    <path class="sketch-path" style="--len: 460; --dur: 4.1s; --delay: 0.75s;" d="M122 292 L122 175 C122 130, 200 130, 200 175 L200 292" stroke-width="0.95" />
+                    <path class="sketch-path" style="--len: 65; --dur: 2.6s; --delay: 0.95s;" d="M98 164 L122 175 M224 164 L200 175 M161 105 L161 132" stroke-width="0.5" stroke-opacity="0.4" />
+
+                    <!-- Hachures d'ombre légères -->
+                    <path class="sketch-path" style="--len: 190; --dur: 3.2s; --delay: 1.2s;" d="M104 152 L120 162 M107 139 L123 151 M113 128 L128 142 M122 119 L136 135 M134 112 L146 131" stroke-width="0.5" stroke-opacity="0.4" />
+                    <path class="sketch-path" style="--len: 90; --dur: 2.6s; --delay: 1.4s;" d="M138 208 L182 164 M149 214 L185 178" stroke-width="0.55" stroke-opacity="0.4" />
+
+                    <!-- Palmier sculptural en pot -->
+                    <path class="sketch-path" style="--len: 120; --dur: 3.0s; --delay: 1.0s;" d="M55 266 L81 266 M57 266 L60 291 L76 291 L79 266" stroke-width="1.0" />
+                    <path class="sketch-path" style="--len: 95; --dur: 2.9s; --delay: 1.15s;" d="M68 266 C67 248, 66 232, 68 214 M70 266 C71 250, 72 234, 70 218" stroke-width="0.95" stroke="#1E4D3B" />
+                    <path class="sketch-path" style="--len: 260; --dur: 3.6s; --delay: 1.3s;" d="M68 216 C56 202, 42 204, 34 217 M68 215 C59 194, 47 190, 38 198 M69 214 C69 192, 64 182, 57 186 M69 215 C79 196, 91 193, 99 203 M70 217 C81 206, 93 210, 98 223" stroke-width="0.95" stroke="#1E4D3B" />
+                    <path class="sketch-path" style="--len: 220; --dur: 3.2s; --delay: 1.5s;" d="M55 206 L51 214 M48 206 L44 215 M41 209 L38 217 M57 197 L52 203 M50 194 L45 201 M81 200 L85 207 M88 199 L92 207 M83 211 L87 219 M90 214 L93 222" stroke-width="0.55" stroke="#1E4D3B" stroke-opacity="0.7" />
+
+                    <!-- Banc minimaliste -->
+                    <path class="sketch-path" style="--len: 210; --dur: 3.5s; --delay: 1.1s;" d="M210 267 L298 266 M293 262 L292 281 M297 278 L211 279 M215 282 L216 263" stroke-width="1.0" />
+                    <path class="sketch-path" style="--len: 95; --dur: 3.0s; --delay: 1.3s;" d="M226 279 L225 293 M280 278 L281 293" stroke-width="1.0" />
+
+                    <!-- Tapis déroulé -->
+                    <path class="sketch-path" style="--len: 410; --dur: 4.1s; --delay: 1.4s;" d="M135 318 L81 376 M78 373 L204 372 M240 317 L129 319" stroke-width="1.1" />
+                    <path class="sketch-path" style="--len: 155; --dur: 3.6s; --delay: 1.8s;" d="M198 372 C192 364, 201 335, 222 321 C235 312, 246 318, 240 333 C232 350, 212 372, 198 371 C193 365, 201 346, 217 334 C226 328, 232 332, 228 340" stroke-width="1.05" />
+                  </g>
+                </svg>
+
+                <!-- ESQUISSE 02 : Haute verrière, palmiers & trio de tapis pastel -->
+                <svg
+                  id="sketch-studio"
+                  viewBox="0 0 360 450"
+                  style="display: none;"
+                  class="absolute inset-0 w-full h-full"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-label="Croquis architectural d'une salle transformée en studio de cours collectifs avec palmiers"
+                >
+                  <g class="sketch-wash" style="--delay: 1.5s; --target-opacity: 1;">
+                    <path d="M64 291 L64 134 L122 134 L122 291 Z" fill="#366E7A" fill-opacity="0.12" />
+                    <path d="M144 134 L292 134 L292 266 L144 266 Z" fill="#D9A74A" fill-opacity="0.14" />
+                    <path d="M72 178 C84 162, 108 164, 114 184 C104 196, 80 194, 72 178 Z" fill="#1E4D3B" fill-opacity="0.20" />
+                    <path d="M58 366 L94 313 L139 313 L113 366 Z" fill="#D9A74A" fill-opacity="0.28" />
+                    <path d="M145 366 L160 313 L204 313 L197 366 Z" fill="#C85A32" fill-opacity="0.28" />
+                    <path d="M229 366 L224 313 L268 313 L283 366 Z" fill="#1E4D3B" fill-opacity="0.24" />
+                  </g>
+
+                  <g stroke="#18221D" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="sketch-path" style="--len: 360; --dur: 3.2s; --delay: 0.1s;" d="M10 291 L350 290" stroke-width="0.9" stroke-opacity="0.75" />
+                    <path class="sketch-path" style="--len: 220; --dur: 3.4s; --delay: 0.25s;" d="M32 378 L126 272" stroke-width="0.45" stroke-opacity="0.25" />
+                    <path class="sketch-path" style="--len: 220; --dur: 3.4s; --delay: 0.3s;" d="M328 378 L234 272" stroke-width="0.45" stroke-opacity="0.25" />
+
+                    <!-- Haute verrière -->
+                    <path class="sketch-path" style="--len: 460; --dur: 4.1s; --delay: 0.35s;" d="M64 294 L64 128 M59 133 L127 133 M122 128 L122 294" stroke-width="1.05" />
+                    <path class="sketch-path" style="--len: 260; --dur: 3.6s; --delay: 0.6s;" d="M70 291 L70 139 L116 139 L116 291" stroke-width="0.45" stroke-opacity="0.45" />
+
+                    <!-- Palmiers derrière la baie -->
+                    <path class="sketch-path" style="--len: 140; --dur: 3.2s; --delay: 0.75s;" d="M84 291 C85 256, 88 220, 91 182 M105 291 C104 264, 102 238, 99 214" stroke-width="0.9" stroke="#1E4D3B" />
+                    <path class="sketch-path" style="--len: 240; --dur: 3.6s; --delay: 0.95s;" d="M91 183 C82 170, 74 171, 71 181 M91 182 C87 164, 80 158, 74 164 M91 182 C97 164, 106 161, 113 170 M91 184 C101 174, 110 177, 115 187 M99 215 C90 205, 80 206, 74 215 M99 215 C106 204, 112 205, 115 213" stroke-width="0.85" stroke="#1E4D3B" />
+                    <path class="sketch-path" style="--len: 160; --dur: 3.0s; --delay: 1.2s;" d="M83 173 L80 179 M77 174 L74 180 M100 168 L103 174 M106 168 L109 175" stroke-width="0.5" stroke="#1E4D3B" stroke-opacity="0.65" />
+
+                    <!-- Croisillons -->
+                    <path class="sketch-path" style="--len: 140; --dur: 3.0s; --delay: 1.05s;" d="M93 134 L93 291 M64 186 L122 186 M64 238 L122 238" stroke-width="0.7" stroke-opacity="0.55" />
+
+                    <!-- Grand miroir -->
+                    <path class="sketch-path" style="--len: 590; --dur: 4.2s; --delay: 0.7s;" d="M138 134 L297 133 M292 128 L291 271 M296 266 L139 267 M144 271 L144 129" stroke-width="1.05" />
+                    <path class="sketch-path" style="--len: 90; --dur: 2.6s; --delay: 1.35s;" d="M168 192 L212 148 M180 198 L216 162" stroke-width="0.55" stroke-opacity="0.4" />
+
+                    <!-- Barre murale -->
+                    <path class="sketch-path" style="--len: 195; --dur: 3.3s; --delay: 1.2s;" d="M130 223 L306 222" stroke-width="1.2" stroke="#C85A32" />
+                    <path class="sketch-path" style="--len: 140; --dur: 3.0s; --delay: 1.4s;" d="M162 222 L161 291 M274 222 L275 291" stroke-width="0.95" />
+
+                    <!-- 3 Tapis alignés -->
+                    <path class="sketch-path" style="--len: 270; --dur: 3.8s; --delay: 1.5s;" d="M92 313 L141 312 M139 310 L112 368 M116 366 L56 366 M59 368 L95 311" stroke-width="1.0" />
+                    <path class="sketch-path" style="--len: 270; --dur: 3.9s; --delay: 1.7s;" d="M158 313 L206 312 M204 310 L197 368 M200 366 L143 366 M145 368 L161 311" stroke-width="1.0" />
+                    <path class="sketch-path" style="--len: 270; --dur: 4.0s; --delay: 1.9s;" d="M223 313 L270 312 M267 311 L284 368 M286 366 L227 366 M229 368 L225 310" stroke-width="1.0" />
+                  </g>
+                </svg>
+
+                <!-- Légende discrète au bas -->
+                <div class="pointer-events-none absolute inset-x-0 bottom-4 px-6 flex items-center justify-between font-sans text-[9px] font-medium uppercase tracking-[0.2em] text-muted z-30">
+                  <span id="canvasModeTag">01 — Salle sur-mesure</span>
+                  <button
+                    type="button"
+                    onclick="replaySketch()"
+                    class="pointer-events-auto text-terracotta hover:text-ink transition-colors"
+                    id="breathCue"
+                  >
+                    Revoir le trait
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne Droite : Volet 02 -->
+          <div
+            id="card-02"
+            onclick="setKineticMode('studio')"
+            class="lg:col-span-4 cursor-pointer p-8 sm:p-9 rounded-2xl border border-hairline hover:border-terracotta/50 bg-linen transition-all duration-500 space-y-5 reveal"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-serif italic text-lg text-terracotta">02.</span>
+              <span id="badge-02" class="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-terracotta opacity-0 transition-opacity duration-300" data-i18n="activeLabel">
+                Actif
+              </span>
+            </div>
+            <div class="space-y-1.5">
+              <p class="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-terracotta" data-i18n="pillar2Kicker">
+                Sans travaux • À moindre coût
+              </p>
+              <h2 class="font-serif text-3xl text-ink font-normal leading-snug" data-i18n="pillar2Title">
+                Activer une salle inutilisée
+              </h2>
+            </div>
+            <p class="font-sans text-sm font-light text-muted leading-relaxed" data-i18n="pillar2Desc">
+              Une salle de séminaire vide le week-end ou un salon calme ? Nous le transformons avec du matériel léger en studio de cours collectifs (Pilates, Sculpt, Mobility) et gérons le remplissage.
+            </p>
+            <ul class="pt-2 border-t border-hairline/80 space-y-2 font-sans text-xs text-ink/85">
+              <li class="flex items-start gap-2.5">
+                <span class="text-terracotta mt-0.5">—</span>
+                <span data-i18n="pillar2Bullet1">Installation modulable en 15 min (tapis &amp; accessoires)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-terracotta mt-0.5">—</span>
+                <span data-i18n="pillar2Bullet2">Recrutement des professeurs &amp; planning clé en main</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-terracotta mt-0.5">—</span>
+                <span data-i18n="pillar2Bullet3">Ouvert aux clients de l’hôtel et à la clientèle locale</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. L'ESPRIT DU LIEU : Immersion vert forêt profond & texte crème -->
+    <section id="esprit" class="bg-sage text-linen pt-24 pb-24 sm:pt-32 sm:pb-32 px-6 sm:px-12">
+      <div class="max-w-5xl mx-auto">
+        
+        <div class="max-w-3xl mx-auto text-center space-y-7 pb-24 sm:pb-32 border-b border-linen/15 reveal">
+          <p class="font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-sand" data-i18n="spiritEyebrow">
+            L’Esprit du Lieu
+          </p>
+          <p class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal leading-relaxed text-linen/95" data-i18n-html="spiritText">
+            Née entre l’exigence de <span class="italic text-sand">l’hôtellerie parisienne</span> et la direction de studios boutique, Maison Solis cultive l’art de recevoir et d’animer un lieu avec délicatesse — pour que le mouvement devienne une évidence partagée entre voyageurs et riverains.
+          </p>
+        </div>
+
+        <!-- 4. CONTACT : Minimaliste, aéré & lumineux -->
+        <div id="contact" class="max-w-xl mx-auto pt-24 sm:pt-28 pb-20 reveal">
+          <div class="text-center space-y-3 mb-14">
+            <p class="font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-sand" data-i18n="contactEyebrow">
+              Correspondance
+            </p>
+            <h2 class="font-serif text-4xl sm:text-5xl text-linen font-normal" data-i18n="contactTitle">
+              Échanger autour de votre lieu
+            </h2>
+          </div>
+
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-9">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div>
+                <label for="nameHotel" class="block font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-linen/70 mb-2.5" data-i18n="labelNameHotel">
+                  Nom &amp; Hôtel
+                </label>
+                <input id="nameHotel" type="text" required class="w-full bg-transparent border-b border-linen/25 py-2.5 font-sans text-sm text-linen placeholder:text-linen/35 focus:outline-none focus:border-sand transition-colors" placeholder="Camille Laurent — Hôtel Montaigne" />
+              </div>
+
+              <div>
+                <label for="email" class="block font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-linen/70 mb-2.5" data-i18n="labelEmail">
+                  Adresse électronique
+                </label>
+                <input id="email" type="email" required class="w-full bg-transparent border-b border-linen/25 py-2.5 font-sans text-sm text-linen placeholder:text-linen/35 focus:outline-none focus:border-sand transition-colors" placeholder="camille@hotel.com" />
+              </div>
+            </div>
+
+            <!-- Choix simple à 3 options -->
+            <div>
+              <span class="block font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-linen/70 mb-4" data-i18n="labelFocus">
+                Objet de l’entretien
+              </span>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" data-choice="gym" onclick="selectChoice('gym')" class="choice-pill py-2.5 px-5 rounded-full border border-linen/25 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-linen/80 hover:border-linen transition-all" data-i18n="optGym">
+                  Aménagement de salle
+                </button>
+                <button type="button" data-choice="studio" onclick="selectChoice('studio')" class="choice-pill py-2.5 px-5 rounded-full border border-terracotta bg-terracotta text-linen font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-all" data-i18n="optStudio">
+                  Activation d'espace inutilisé
+                </button>
+                <button type="button" data-choice="both" onclick="selectChoice('both')" class="choice-pill py-2.5 px-5 rounded-full border border-linen/25 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-linen/80 hover:border-linen transition-all" data-i18n="optBoth">
+                  Les deux
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-linen/70 mb-2.5" data-i18n="labelMessage">
+                Note brève
+              </label>
+              <textarea id="message" rows="2" required class="w-full bg-transparent border-b border-linen/25 py-2.5 font-sans text-sm text-linen placeholder:text-linen/35 focus:outline-none focus:border-sand transition-colors resize-none" placeholder="Quelques mots sur votre établissement ou l'espace envisagé..."></textarea>
+            </div>
+
+            <div class="pt-4 text-center">
+              <button type="submit" class="px-10 py-3.5 rounded-full bg-linen text-sage font-sans text-[11px] font-medium uppercase tracking-[0.22em] hover:bg-sand hover:text-ink transition-colors duration-300" data-i18n="btnSend">
+                Adresser le mot
+              </button>
+            </div>
+          </form>
+
+          <!-- Retour visuel élégant -->
+          <div id="contactConfirmation" class="hidden text-center py-12 px-6 rounded-2xl border border-linen/20 bg-linen/5 space-y-4">
+            <p class="font-serif italic text-3xl text-sand" data-i18n="confirmTitle">
+              Merci. Votre message a été transmis avec soin.
+            </p>
+            <p class="font-sans text-sm font-light text-linen/80" data-i18n="confirmSub">
+              Nous vous répondrons personnellement très prochainement.
+            </p>
+            <div class="pt-3">
+              <button type="button" onclick="resetForm()" class="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-sand hover:text-linen border-b border-sand pb-0.5 transition-colors" data-i18n="btnReset">
+                Écrire un autre mot
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Pied de page assorti à l'en-tête -->
+    <footer class="bg-linen border-t border-hairline py-8 px-6 sm:px-12">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-[10px] font-medium text-muted tracking-[0.22em] uppercase">
+        <span>Paris • International — Maison Solis</span>
+        <a href="mailto:bonjour@maisonsolis.com" class="text-ink hover:text-terracotta transition-colors lowercase text-sm font-light tracking-normal">
+          bonjour@maisonsolis.com
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const translations = {
+      fr: {
+        navApproach: "L'Approche",
+        navSpirit: "L'Esprit",
+        navContact: "Contact",
+        heroEyebrow: "Architecture Intérieure & Mouvement Hôtelier",
+        heroTitle: 'Le mouvement au <span class="italic text-sage">cœur de l’hôtel</span>.',
+        heroSubtitle: "Nous accompagnons les hôtels de caractère pour concevoir une salle de sport sur-mesure à l’esthétique juste, ou transformer une salle inutilisée en studio de cours collectifs à moindre coût.",
+        heroCta: "Découvrir les approches",
+        approachEyebrow: "Nos deux savoir-faire",
+        tab01: "01 / Aménager la salle de sport",
+        tab02: "02 / Activer une salle inutilisée",
+        activeLabel: "Actif",
+        pillar1Kicker: "Création & Refonte",
+        pillar1Title: "Aménager la salle de sport",
+        pillar1Desc: "Vous avez un espace dédié mais vieillissant, ou vous créez votre salle de zéro : nous dessinons un lieu cohérent avec le standing de votre hôtel, pensé pour donner envie d’y entrer.",
+        pillar1Bullet1: "Agencement des volumes, lumière et ambiance sonore",
+        pillar1Bullet2: "Sélection de machines esthétiques & petit matériel",
+        pillar1Bullet3: "Coaching privé et rituels de récupération en chambre",
+        pillar2Kicker: "Sans travaux • À moindre coût",
+        pillar2Title: "Activer une salle inutilisée",
+        pillar2Desc: "Une salle de séminaire vide le week-end ou un salon calme ? Nous le transformons avec du matériel léger en studio de cours collectifs (Pilates, Sculpt, Mobility) et gérons le remplissage.",
+        pillar2Bullet1: "Installation modulable en 15 min (tapis & accessoires)",
+        pillar2Bullet2: "Recrutement des professeurs & planning clé en main",
+        pillar2Bullet3: "Ouvert aux clients de l’hôtel et à la clientèle locale",
+        modeTagGym: "01 — Salle sur-mesure",
+        modeTagStudio: "02 — Studio collectif",
+        breathIn: "Revoir le trait",
+        breathOut: "Revoir le trait",
+        spiritEyebrow: "L’Esprit du Lieu",
+        spiritText: 'Née entre l’exigence de <span class="italic text-sand">l’hôtellerie parisienne</span> et la direction de studios boutique, Maison Solis cultive l’art de recevoir et d’animer un lieu avec délicatesse — pour que le mouvement devienne une évidence partagée entre voyageurs et riverains.',
+        contactEyebrow: "Correspondance",
+        contactTitle: "Échanger autour de votre lieu",
+        labelNameHotel: "Nom & Hôtel",
+        labelEmail: "Adresse électronique",
+        labelFocus: "Objet de l’entretien",
+        optGym: "Aménagement de salle",
+        optStudio: "Activation d'espace inutilisé",
+        optBoth: "Les deux",
+        labelMessage: "Note brève",
+        btnSend: "Adresser le mot",
+        confirmTitle: "Merci. Votre message a été transmis avec soin.",
+        confirmSub: "Nous vous répondrons personnellement très prochainement.",
+        btnReset: "Écrire un autre mot"
+      },
+      en: {
+        navApproach: "The Approach",
+        navSpirit: "The Spirit",
+        navContact: "Contact",
+        heroEyebrow: "Interior Architecture & Hotel Movement",
+        heroTitle: 'Movement at the <span class="italic text-sage">heart of the hotel</span>.',
+        heroSubtitle: "We partner with characterful hotels to curate a bespoke gym with quiet elegance, or transform an unused room into a low-cost group movement studio.",
+        heroCta: "Explore the approaches",
+        approachEyebrow: "Our Two Pillars",
+        tab01: "01 / Design the hotel gym",
+        tab02: "02 / Activate an unused room",
+        activeLabel: "Active",
+        pillar1Kicker: "Design & Renovation",
+        pillar1Title: "Design the hotel gym",
+        pillar1Desc: "Whether updating a dated room or starting from scratch, we curate an inviting fitness space aligned with your hotel's aesthetic and architectural identity.",
+        pillar1Bullet1: "Spatial layout, natural light & acoustic flow",
+        pillar1Bullet2: "Sculptural equipment & tactile accessories curation",
+        pillar1Bullet3: "Private coaching & in-room recovery rituals",
+        pillar2Kicker: "No renovation • Low-cost",
+        pillar2Title: "Activate an unused room",
+        pillar2Desc: "Have a quiet lounge or empty meeting room? Using lightweight, easy-to-store props, we turn it into a boutique group studio (Pilates, Sculpt, Mobility) and fill the classes.",
+        pillar2Bullet1: "15-minute modular setup (mats & light props)",
+        pillar2Bullet2: "Turnkey instructor curation & weekly schedule",
+        pillar2Bullet3: "Open to both hotel guests and local neighbors",
+        modeTagGym: "01 — Bespoke Gym",
+        modeTagStudio: "02 — Group Studio",
+        breathIn: "Replay sketch",
+        breathOut: "Replay sketch",
+        spiritEyebrow: "Spirit of Place",
+        spiritText: 'Born between the standards of <span class="italic text-sand">Parisian hospitality</span> and boutique studio direction, Maison Solis tends to the art of welcoming and animating spaces with grace — turning movement into a natural ritual shared by travelers and locals.',
+        contactEyebrow: "Correspondence",
+        contactTitle: "Discuss your property",
+        labelNameHotel: "Name & Hotel",
+        labelEmail: "Electronic address",
+        labelFocus: "Subject of inquiry",
+        optGym: "Gym design & curation",
+        optStudio: "Unused space activation",
+        optBoth: "Both",
+        labelMessage: "Brief note",
+        btnSend: "Send note",
+        confirmTitle: "Thank you. Your note has been thoughtfully received.",
+        confirmSub: "We will reply personally very soon.",
+        btnReset: "Send another note"
+      }
+    };
+
+    const placeholders = {
+      fr: {
+        nameHotel: "Camille Laurent — Hôtel Montaigne",
+        message: "Quelques mots sur votre établissement ou l'espace envisagé..."
+      },
+      en: {
+        nameHotel: "Camille Laurent — Hotel Montaigne",
+        message: "A few words about your property or the room you have in mind..."
+      }
+    };
+
+    let currentLang = 'fr';
+    let selectedChoice = 'studio';
+    let kineticMode = 'gym';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const btnFr = document.getElementById('btn-fr');
+      const btnEn = document.getElementById('btn-en');
+
+      if (lang === 'fr') {
+        btnFr.className = 'text-ink border-b border-terracotta pb-0.5 transition-colors';
+        btnEn.className = 'hover:text-ink transition-colors';
+      } else {
+        btnEn.className = 'text-ink border-b border-terracotta pb-0.5 transition-colors';
+        btnFr.className = 'hover:text-ink transition-colors';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (translations[lang] && translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      document.getElementById('nameHotel').placeholder = placeholders[lang].nameHotel;
+      document.getElementById('message').placeholder = placeholders[lang].message;
+      updateModeLabels();
+    }
+
+    function updateModeLabels() {
+      const tag = document.getElementById('canvasModeTag');
+      const cue = document.getElementById('breathCue');
+      if (tag) {
+        tag.textContent = kineticMode === 'gym'
+          ? translations[currentLang].modeTagGym
+          : translations[currentLang].modeTagStudio;
+      }
+      if (cue) {
+        cue.textContent = translations[currentLang].breathIn;
+      }
+    }
+
+    function triggerSketchAnimation(svgEl) {
+      if (!svgEl) return;
+      const animatedNodes = svgEl.querySelectorAll('.sketch-path, .sketch-wash');
+      animatedNodes.forEach(node => {
+        node.style.animation = 'none';
+      });
+      void svgEl.getBoundingClientRect();
+      animatedNodes.forEach(node => {
+        node.style.animation = '';
+      });
+    }
+
+    function replaySketch() {
+      const activeSvg = kineticMode === 'gym'
+        ? document.getElementById('sketch-gym')
+        : document.getElementById('sketch-studio');
+      triggerSketchAnimation(activeSvg);
+    }
+
+    function setKineticMode(mode) {
+      kineticMode = mode;
+
+      const tab01 = document.getElementById('tab-01');
+      const tab02 = document.getElementById('tab-02');
+      const card01 = document.getElementById('card-01');
+      const card02 = document.getElementById('card-02');
+      const badge01 = document.getElementById('badge-01');
+      const badge02 = document.getElementById('badge-02');
+      const sketchGym = document.getElementById('sketch-gym');
+      const sketchStudio = document.getElementById('sketch-studio');
+
+      if (mode === 'gym') {
+        tab01.className = 'px-6 py-2.5 rounded-full font-sans text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 bg-sage text-linen';
+        tab02.className = 'px-6 py-2.5 rounded-full font-sans text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 text-muted hover:text-ink';
+        card01.className = 'lg:col-span-4 cursor-pointer p-8 sm:p-9 rounded-2xl border border-sage/40 bg-stone/60 transition-all duration-500 space-y-5 reveal visible';
+        card02.className = 'lg:col-span-4 cursor-pointer p-8 sm:p-9 rounded-2xl border border-hairline hover:border-terracotta/50 bg-linen transition-all duration-500 space-y-5 reveal visible';
+        badge01.classList.remove('opacity-0');
+        badge02.classList.add('opacity-0');
+
+        if (sketchGym && sketchStudio) {
+          sketchStudio.style.display = 'none';
+          sketchGym.style.display = 'block';
+          triggerSketchAnimation(sketchGym);
+        }
+      } else {
+        tab02.className = 'px-6 py-2.5 rounded-full font-sans text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 bg-terracotta text-linen';
+        tab01.className = 'px-6 py-2.5 rounded-full font-sans text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 text-muted hover:text-ink';
+        card02.className = 'lg:col-span-4 cursor-pointer p-8 sm:p-9 rounded-2xl border border-terracotta/40 bg-stone/60 transition-all duration-500 space-y-5 reveal visible';
+        card01.className = 'lg:col-span-4 cursor-pointer p-8 sm:p-9 rounded-2xl border border-hairline hover:border-sage/50 bg-linen transition-all duration-500 space-y-5 reveal visible';
+        badge02.classList.remove('opacity-0');
+        badge01.classList.add('opacity-0');
+
+        if (sketchGym && sketchStudio) {
+          sketchGym.style.display = 'none';
+          sketchStudio.style.display = 'block';
+          triggerSketchAnimation(sketchStudio);
+        }
+      }
+
+      updateModeLabels();
+    }
+
+    (function initSketchInteractions() {
+      const scene = document.getElementById('archScene');
+      const sketchGym = document.getElementById('sketch-gym');
+      const sketchStudio = document.getElementById('sketch-studio');
+      if (!scene) return;
+
+      const sketchObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            replaySketch();
+            sketchObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      sketchObserver.observe(scene);
+
+      scene.addEventListener('pointermove', (e) => {
+        const rect = scene.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+        if (sketchGym) sketchGym.style.transform = `translate3d(${nx * 5}px, ${ny * 4}px, 0)`;
+        if (sketchStudio) sketchStudio.style.transform = `translate3d(${nx * 5}px, ${ny * 4}px, 0)`;
+      });
+
+      scene.addEventListener('pointerleave', () => {
+        if (sketchGym) sketchGym.style.transform = 'translate3d(0px, 0px, 0)';
+        if (sketchStudio) sketchStudio.style.transform = 'translate3d(0px, 0px, 0)';
+      });
+    })();
+
+    function selectChoice(choice) {
+      selectedChoice = choice;
+      document.querySelectorAll('.choice-pill').forEach(pill => {
+        if (pill.getAttribute('data-choice') === choice) {
+          pill.className = 'choice-pill py-2.5 px-5 rounded-full border border-terracotta bg-terracotta text-linen font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-all';
+        } else {
+          pill.className = 'choice-pill py-2.5 px-5 rounded-full border border-linen/25 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-linen/80 hover:border-linen transition-all';
+        }
+      });
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('contactForm');
+      const confirmation = document.getElementById('contactConfirmation');
+      form.classList.add('hidden');
+      confirmation.classList.remove('hidden');
+      confirmation.classList.add('reveal', 'visible');
+    }
+
+    function resetForm() {
+      const form = document.getElementById('contactForm');
+      const confirmation = document.getElementById('contactConfirmation');
+      form.reset();
+      selectChoice('studio');
+      confirmation.classList.add('hidden');
+      form.classList.remove('hidden');
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
